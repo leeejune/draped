@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>draped — wireframe</title>
+  <style>
+    /* ---------- wireframe base (monochrome, dashed outlines, no real styling) ---------- */
+    :root {
+      --ink: #222;
+      --muted: #777;
+      --line: #999;
+      --fill: #ececec;
+      --bg: #fafafa;
+      --gap: 16px;
+      --radius: 4px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    a { color: inherit; text-decoration: underline; }
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+      background: #fff;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 8px 10px;
+    }
+    button { cursor: pointer; background: var(--fill); }
+    .box {
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: var(--gap);
+    }
+    .ph {
+      /* generic "placeholder" block — diagonal lines to signal "image/content here" */
+      background:
+        repeating-linear-gradient(
+          135deg,
+          #eee 0 8px,
+          #f6f6f6 8px 16px
+        );
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px;
+    }
+    .muted { color: var(--muted); }
+    .row { display: flex; gap: var(--gap); flex-wrap: wrap; }
+    .stack > * + * { margin-top: var(--gap); }
+    h1, h2, h3 { margin: 0 0 8px; font-weight: 600; }
+    h1 { font-size: 18px; }
+    h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; }
+    h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .tag {
+      display: inline-block;
+      border: 1px dashed var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin: 0 6px 6px 0;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .tag.active { background: var(--ink); color: #fff; border-style: solid; }
+
+    /* ---------- layout shell ---------- */
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--gap);
+    }
+
+    /* top bar */
+    .topbar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: var(--gap);
+      align-items: center;
+      padding: 12px var(--gap);
+      border-bottom: 1px dashed var(--line);
+      background: #fff;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .logo {
+      border: 1px dashed var(--line);
+      padding: 6px 10px; border-radius: var(--radius);
+      font-weight: 700; letter-spacing: 0.1em;
+    }
+    .search { width: 100%; max-width: 420px; }
+    .topbar .actions { display: flex; gap: 8px; }
+    .avatar {
